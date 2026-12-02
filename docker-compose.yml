@@ -1,4 +1,11 @@
 services:
+  api:
+    build: .
+    container_name: api
+    restart: unless-stopped
+    ports:
+      - "3333:3333"
+
   grafana:
     image: grafana/grafana-oss:latest
     container_name: grafana
@@ -7,6 +14,8 @@ services:
       - "3000:3000"
     volumes:
       - grafana_data:/var/lib/grafana
+    depends_on:
+      - api
       
   prometheus:
     image: prom/prometheus:latest
@@ -17,6 +26,8 @@ services:
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus_data:/prometheus
+    depends_on:
+      - api
 
 volumes:
   prometheus_data:
