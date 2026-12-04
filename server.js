@@ -1,15 +1,7 @@
 const express = require('express')
 const os = require('node:os')
-const client = require('prom-client')
 
 const app = express()
-
-client.collectDefaultMetrics()
-
-app.get('/metrics', async (req, res) => {
-    res.set('Content-Type', client.register.contentType)
-    res.end(await client.register.metrics())
-})
 
 app.get('/health', (req, res) => {
     res.status(200).json({
